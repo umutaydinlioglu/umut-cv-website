@@ -1,0 +1,98 @@
+{
+  "_note": "Single source of truth for the website AND the chatbot. Any text containing [PLACEHOLDER] is shown on the site but is NEVER sent to the AI. Content below is taken from Umut's CV (cv.umut.pdf).",
+
+  "personal": {
+    "full_name": "Umut Aydınlıoğlu",
+    "first_name": "Umut",
+    "title": "Management Information Systems Student",
+    "tagline": "Boğaziçi University student with hands-on experience in sales, IT support and social media marketing. Founder of MUBA Marketing Agency, producing creative photo content and marketing strategies for brands.",
+    "location": "İzmir, Turkey",
+    "photo": "",
+    "cv_file": ""
+  },
+
+  "about": {
+    "paragraphs": [
+      "I'm a Management Information Systems student at Boğaziçi University (2024–2028), combining an interest in technology with a strong background in sales and marketing.",
+      "I produce creative content in photography and social media, and I'm experienced in sales and marketing processes. I have strong communication skills, work well in teams, and I'm comfortable taking on leadership responsibilities.",
+      "I'm proficient with computers and server use, and I hold a B2 class (manual) driving licence."
+    ],
+    "highlights": [
+      { "label": "University", "value": "Boğaziçi University" },
+      { "label": "Field", "value": "Management Information Systems" },
+      { "label": "Languages", "value": "English (C1 – Advanced) · German (A2 – Beginner)" }
+    ]
+  },
+
+  "education": [
+    {
+      "degree": "Bachelor's Degree — Management Information Systems",
+      "institution": "Boğaziçi University · Faculty of Business",
+      "period": "2024 – 2028",
+      "details": "Foreign languages: English C1 (Advanced), German A2 (Beginner)."
+    }
+  ],
+
+  "experience": [
+    {
+      "role": "Founder & Photo Content Producer",
+      "organization": "MUBA Marketing Agency",
+      "period": "2025 · 18 months",
+      "details": "Helping brands with content production through professional photo shoots, and building brands' social media marketing and advertising strategies."
+    },
+    {
+      "role": "IT Systems Staff",
+      "organization": "Bornova Optik Stores",
+      "period": "2023 · 7 months",
+      "details": "Provided instant live support to stores via the server and supported product supply. Handled stock counting, product processing, invoicing and report generation."
+    },
+    {
+      "role": "Sales Consultant",
+      "organization": "Bornova Optik Stores",
+      "period": "2022",
+      "details": "Sold products to international customers and supported store organization and stock counting."
+    }
+  ],
+
+  "skills": [
+    {
+      "category": "Marketing & Creative",
+      "icon": "fa-solid fa-camera",
+      "items": ["Photography", "Creative content production", "Social media marketing", "Advertising strategy"]
+    },
+    {
+      "category": "Business & IT",
+      "icon": "fa-solid fa-server",
+      "items": ["Computer & server use", "Live IT support", "Stock management", "Invoicing", "Reporting"]
+    },
+    {
+      "category": "Communication",
+      "icon": "fa-solid fa-comments",
+      "items": ["Public speaking & persuasion", "Sales", "Teamwork", "Leadership", "Foreign-language communication"]
+    },
+    {
+      "category": "Languages & Other",
+      "icon": "fa-solid fa-language",
+      "items": ["English — C1 (Advanced)", "German — A2 (Beginner)", "B2 class manual driving licence"]
+    }
+  ],
+
+  "projects": [
+    {
+      "title": "AI-Powered CV Website",
+      "description": "This website: a responsive personal portfolio built with Flask, featuring an AI assistant powered by Google Gemini that answers visitors' questions using only the information in this CV.",
+      "technologies": ["Python", "Flask", "Google Gemini API", "HTML", "CSS", "JavaScript", "Render"],
+      "github": "",
+      "demo": ""
+    }
+  ],
+
+  "references": "Available upon request.",
+
+  "contact": {
+    "email": "umutaydn2003@icloud.com",
+    "linkedin": "",
+    "github": "",
+    "message": "I'm open to internship opportunities, collaborations and conversations about technology, marketing and business. Feel free to reach out!"
+  }
+}

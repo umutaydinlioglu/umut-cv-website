@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ cv.personal.full_name }} — {{ cv.personal.title }}</title>
+  <meta name="description" content="Personal CV and portfolio of {{ cv.personal.full_name }}, {{ cv.personal.title }}.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%237c3aed'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>U</text></svg>">
+</head>
+<body>
+
+{# Renders text; placeholder text gets a dashed highlight so it is easy to spot #}
+{% macro t(text) -%}
+  {%- if text and placeholder in text -%}
+    <span class="placeholder" title="Edit this in data/cv_data.json">{{ text | replace(placeholder, '') | trim }}</span>
+  {%- else -%}{{ text }}{%- endif -%}
+{%- endmacro %}
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar" id="navbar">
+  <nav class="nav-container">
+    <a href="#home" class="logo">{{ cv.personal.first_name }}<span>.</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-text reveal">
+        <p class="eyebrow"><span class="dot"></span> Open to opportunities</p>
+        <h1>Hi, I'm <span class="gradient-text">{{ cv.personal.full_name }}</span>.</h1>
+        <h2 class="hero-title">{{ cv.personal.title }}</h2>
+        <p class="hero-intro">{{ t(cv.personal.tagline) }}</p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-folder-open"></i> View My Projects</a>
+          <a href="#contact" class="btn btn-outline"><i class="fa-solid fa-envelope"></i> Contact Me</a>
+          {% if has_cv_file %}
+          <a href="{{ url_for('static', filename=cv.personal.cv_file) }}" class="btn btn-ghost" download><i class="fa-solid fa-download"></i> Download CV</a>
+          {% endif %}
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="avatar-ring">
+          {% if cv.personal.photo %}
+            <img src="{{ url_for('static', filename=cv.personal.photo) }}" alt="Photo of {{ cv.personal.full_name }}" class="avatar">
+          {% else %}
+            <div class="avatar avatar-initials">UA</div>
+          {% endif %}
+        </div>
+        <div class="floating-card card-1"><i class="fa-solid fa-chart-line"></i> MIS</div>
+        <div class="floating-card card-2"><i class="fa-solid fa-robot"></i> AI Assistant</div>
+      </div>
+    </div>
+    <a href="#about" class="scroll-hint" aria-label="Scroll to About"><i class="fa-solid fa-arrow-down"></i></a>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">About</span>
+        <h2>Who I am</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          {% for paragraph in cv.about.paragraphs %}<p>{{ t(paragraph) }}</p>{% endfor %}
+        </div>
+        <div class="about-highlights reveal">
+          {% for item in cv.about.highlights %}
+          <div class="highlight-card">
+            <span class="highlight-label">{{ item.label }}</span>
+            <span class="highlight-value">{{ t(item.value) }}</span>
+          </div>
+          {% endfor %}
+          {% if cv.personal.location %}
+          <div class="highlight-card">
+            <span class="highlight-label">Location</span>
+            <span class="highlight-value">{{ t(cv.personal.location) }}</span>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION & EXPERIENCE ============ -->
+  <section class="section section-alt" id="education">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Education</span>
+        <h2>Academic journey{% if cv.experience %} &amp; experience{% endif %}</h2>
+      </div>
+      <div class="timeline">
+        {% for edu in cv.education %}
+        <div class="timeline-item reveal">
+          <div class="timeline-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="timeline-card">
+            <span class="timeline-period">{{ t(edu.period) }}</span>
+            <h3>{{ t(edu.degree) }}</h3>
+            <p class="timeline-org">{{ t(edu.institution) }}</p>
+            {% if edu.details %}<p>{{ t(edu.details) }}</p>{% endif %}
+          </div>
+        </div>
+        {% endfor %}
+        {% for job in cv.experience %}
+        <div class="timeline-item reveal">
+          <div class="timeline-icon"><i class="fa-solid fa-briefcase"></i></div>
+          <div class="timeline-card">
+            <span class="timeline-period">{{ t(job.period) }}</span>
+            <h3>{{ t(job.role) }}</h3>
+            <p class="timeline-org">{{ t(job.organization) }}</p>
+            {% if job.details %}<p>{{ t(job.details) }}</p>{% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Skills</span>
+        <h2>What I work with</h2>
+      </div>
+      <div class="skills-grid">
+        {% for group in cv.skills %}
+        <div class="skill-card reveal">
+          <div class="skill-icon"><i class="{{ group.icon or 'fa-solid fa-star' }}"></i></div>
+          <h3>{{ group.category }}</h3>
+          <ul class="chip-list">
+            {% for skill in group['items'] %}<li class="chip">{{ t(skill) }}</li>{% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="section section-alt" id="projects">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Projects</span>
+        <h2>Selected work</h2>
+      </div>
+      <div class="projects-grid">
+        {% for project in cv.projects %}
+        <article class="project-card reveal">
+          <div class="project-top">
+            <i class="fa-regular fa-folder-open project-folder"></i>
+            <div class="project-links">
+              {% if project.github %}<a href="{{ project.github }}" target="_blank" rel="noopener" aria-label="GitHub repository"><i class="fa-brands fa-github"></i></a>{% endif %}
+              {% if project.demo %}<a href="{{ project.demo }}" target="_blank" rel="noopener" aria-label="Live demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>{% endif %}
+            </div>
+          </div>
+          <h3>{{ t(project.title) }}</h3>
+          <p>{{ t(project.description) }}</p>
+          <ul class="tech-list">
+            {% for tech in project.technologies %}<li>{{ t(tech) }}</li>{% endfor %}
+          </ul>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-card reveal">
+        <span class="section-tag">Contact</span>
+        <h2>Let's work together</h2>
+        <p>{{ t(cv.contact.message) }}</p>
+        <div class="contact-links">
+          {% if cv.contact.email %}
+          <a href="mailto:{{ cv.contact.email }}" class="btn btn-primary"><i class="fa-solid fa-envelope"></i> {{ cv.contact.email }}</a>
+          {% endif %}
+          {% if cv.contact.linkedin %}
+          <a href="{{ cv.contact.linkedin }}" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          {% endif %}
+          {% if cv.contact.github %}
+          <a href="{{ cv.contact.github }}" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          {% endif %}
+          {% if not (cv.contact.email or cv.contact.linkedin or cv.contact.github) %}
+          <span class="placeholder">Add your email / LinkedIn / GitHub in data/cv_data.json → "contact"</span>
+          {% endif %}
+        </div>
+        <button class="btn btn-outline chat-cta" type="button" data-open-chat>
+          <i class="fa-solid fa-comment-dots"></i> Or ask my AI assistant
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>© <span id="year"></span> {{ cv.personal.full_name }} · Built with Flask &amp; Google Gemini</p>
+</footer>
+
+<!-- ============ CHATBOT ============ -->
+<button class="chat-toggle" id="chatToggle" aria-label="Open AI assistant" aria-expanded="false">
+  <i class="fa-solid fa-comment-dots icon-open"></i>
+  <i class="fa-solid fa-xmark icon-close"></i>
+</button>
+
+<section class="chat-window" id="chatWindow" aria-label="Umut's AI Assistant" hidden>
+  <header class="chat-header">
+    <div class="chat-avatar"><i class="fa-solid fa-robot"></i></div>
+    <div>
+      <h3>Umut's AI Assistant</h3>
+      <p><span class="status-dot"></span> Powered by Google Gemini</p>
+    </div>
+    <button class="chat-close" id="chatClose" aria-label="Close chat"><i class="fa-solid fa-xmark"></i></button>
+  </header>
+  <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+  <div class="chat-suggestions" id="chatSuggestions">
+    <button type="button">What is Umut studying?</button>
+    <button type="button">What are his skills?</button>
+    <button type="button">Tell me about his projects</button>
+  </div>
+  <form class="chat-input" id="chatForm" autocomplete="off">
+    <input type="text" id="chatInput" placeholder="Ask about Umut's CV…" maxlength="500" aria-label="Your message" required>
+    <button type="submit" id="chatSend" aria-label="Send message"><i class="fa-solid fa-paper-plane"></i></button>
+  </form>
+</section>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
