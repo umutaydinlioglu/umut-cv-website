@@ -79,7 +79,7 @@
 
   "projects": [
     {
-      "title": "AI-Powered CV Website",
+      "title": "Personal CV Website",
       "description": "This website: a responsive personal portfolio built with Flask, featuring an AI assistant powered by Google Gemini that answers visitors' questions using only the information in this CV.",
       "technologies": ["Python", "Flask", "Google Gemini API", "HTML", "CSS", "JavaScript", "Render"],
       "github": "",
